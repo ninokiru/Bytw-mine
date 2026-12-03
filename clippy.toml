@@ -1,0 +1,178 @@
+# Clippy configuration for Horizon Offline
+# Run with: cargo clippy --all-targets --all-features -- -D warnings
+
+# Allow list - disabled lints
+allow = [
+    # These are common in this codebase style
+    "module_name_repetitions",
+    "missing_docs_in_private_items",
+    "needless_return",
+    "redundant_closure",
+    "match_same_arms",
+    "too_many_arguments",
+    "type_complexity",
+    "enum_glob_use",
+    "wildcard_imports",
+    "missing_const_for_fn",
+    "must_use_candidate",
+    "cast_possible_truncation",
+    "cast_sign_loss",
+    "cast_precision_loss",
+    "similar_names",
+    "uninlined_format_args",
+    "format_push",
+    "inefficient_to_string",
+    "option_if_let_else",
+    "if_then_some_else_none",
+    "redundant_else",
+    "collapsible_if",
+    "collapsible_else_if",
+    "redundant_pattern_matching",
+    "pattern_type_mismatch",
+    "manual_range_contains",
+    "explicit_auto_deref",
+    "explicit_iter_loop",
+    "while_let_on_iterator",
+    "map_unwrap_or",
+    "option_map_unwrap_or_else",
+    "filter_map",
+    "filter_map_next",
+    "flat_map_option",
+    "option_and_then_some",
+    "or_fun_call",
+    "map_flatten",
+    "manual_map",
+    "manual_filter",
+    "manual_find",
+    "manual_try_fold",
+    "manual_ok_or",
+    "option_option",
+    "result_unit_err",
+    "unnecessary_wrap",
+    "redundant_closure_for_method_calls",
+    "redundant_as_str",
+    "string_lit_as_bytes",
+    "bytes_nth",
+    "str_to_string",
+    "string_to_string",
+    "to_string_in_format_args",
+    "format_push_string",
+    "uninlined_format_args",
+    "str_to_string",
+    "string_add",
+    "string_add_assign",
+    "string_extend_chars",
+    "string_push_str",
+    "string_push_str_as_chars",
+    "string_push_str_as_str",
+]
+
+# Deny list - extra strict lints
+deny = [
+    "unused_mut",
+    "unused_variables",
+    "unused_imports",
+    "dead_code",
+    "unreachable_code",
+    "unreachable_patterns",
+    "overflowing_literals",
+    "arithmetic_side_effects",
+    "ptr_arg",
+    "trivially_copy_pass_by_ref",
+    "needless_pass_by_value",
+    "needless_pass_by_ref_mut",
+    "mutable_key_type",
+    "non_ascii_identifiers",
+    "unicode_not_nfc",
+    "mixed_read_write_in_expression",
+    "multiple_crate_versions",
+    "mut_from_ref",
+    "ref_patterns",
+    "suspicious_else_formatting",
+    "suspicious_xor_used_as_pow",
+    "zero_sized_map_values",
+    "large_types_passed_by_value",
+    "type_repetition_in_bounds",
+    "implicit_return",
+    "let_underscore_must_use",
+    "used_underscore_binding",
+    "wildcard_enum_match_arm",
+    "explicit_write",
+    "explicit_write",
+    "float_cmp_const",
+    "float_arithmetic",
+    "lossy_float_literal",
+    "cast_possible_wrap",
+    "cast_precision_loss",
+    "cast_sign_loss",
+    "checked_conversions",
+    "integer_arithmetic",
+    "unnecessary_cast",
+    "unnecessary_operation",
+    "identity_op",
+    "useless_vec",
+    "useless_transmute",
+    "transmute_ptr_to_ptr",
+    "transmute_ptr_to_ref",
+    "transmute_ref_to_ptr",
+    "transmute_ref_to_ref",
+    "mem_replace_with_default",
+    "mem_replace_with_uninit",
+    "swap_ptr",
+    "ptr_to_integer",
+    "integer_to_ptr",
+    "cast_lossless",
+    "cast_ref_to_mut",
+    "cast_mut_to_ref",
+    "cast_ptr_alignment",
+    "cast_possible_truncation",
+    "cast_sign_loss",
+    "cast_precision_loss",
+]
+
+# Warn list
+warn = [
+    "pedantic",
+    "nursery",
+    "cargo",
+    "complexity",
+    "perf",
+    "style",
+    "correctness",
+    "suspicious",
+]
+
+# Specific settings
+[clippy::too_many_lines]
+max = 100
+
+[clippy::too_many_arguments]
+max = 7
+
+[clippy::cognitive_complexity]
+max = 25
+
+[clippy::struct_excessive_bools]
+max = 5
+
+[clippy::enum_variant_names]
+max = 5
+
+[clippy::module_name_repetitions]
+ignored_words = [
+    "Config",
+    "Config",
+    "Settings",
+    "Options",
+    "Args",
+    "Params",
+]
+
+[clippy::similar_names]
+min_length = 4
+
+[clippy::missing_docs_in_private_items]
+ignored-visibilities = ["private"]
+
+[clippy::type_complexity]
+max = 500

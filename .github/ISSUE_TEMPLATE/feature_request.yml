@@ -1,0 +1,85 @@
+name: ✨ Feature Request
+description: Suggest a new feature or enhancement
+title: "[Feature]: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting a feature! Please describe your idea below.
+
+  - type: checkboxes
+    id: prerequisites
+    attributes:
+      label: Prerequisites
+      options:
+        - label: I have searched existing issues and discussions
+          required: true
+        - label: This is not a duplicate of an existing feature request
+          required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What problem does this feature solve? What's the use case?
+      placeholder: "Currently, I cannot... This would be useful because..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: How would you like this feature to work?
+      placeholder: "Add a new menu option / CLI flag / config setting that..."
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Other solutions you've considered
+      placeholder: "Could also be done by... but this is better because..."
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - Low (nice to have)
+        - Medium (would improve workflow)
+        - High (blocking use case)
+        - Critical (security/stability)
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area/Module
+      options:
+        - Profiles / Multi-account
+        - Server Browser
+        - Mod Loader Detection
+        - Resource/Shader Packs
+        - Performance / JVM Args
+        - UX / Themes / i18n
+        - Update System
+        - World Backup/Restore
+        - Plugin System
+        - Core / Build / CI
+        - Documentation
+
+  - type: textarea
+    id: mockup
+    attributes:
+      label: Mockups / Examples
+      description: Optional - sketches, mockups, or examples from other projects
+      placeholder: "Link to image or description..."
+
+  - type: checkboxes
+    id: willingness
+    attributes:
+      label: Willingness to Contribute
+      options:
+        - label: I can implement this myself
+        - label: I can help test this
+        - label: I can provide feedback during development

@@ -1,0 +1,36 @@
+# CODEOWNERS for Horizon Offline
+# These users will be automatically requested for review on PRs
+
+# Global owners
+* @ninokiru
+
+# Core modules
+/src/main.rs @ninokiru
+/src/updater.rs @ninokiru
+/src/profiles.rs @ninokiru
+/src/servers.rs @ninokiru
+/src/modloader.rs @ninokiru
+/src/resourcepack.rs @ninokiru
+/src/performance.rs @ninokiru
+/src/ux.rs @ninokiru
+
+# Supporting modules
+/src/incremental.rs @ninokiru
+/src/minecraft_settings.rs @ninokiru
+/src/ui.rs @ninokiru
+
+# Build & Config
+/Build.ps1 @ninokiru
+/Cargo.toml @ninokiru
+/rustfmt.toml @ninokiru
+/clippy.toml @ninokiru
+
+# CI/CD
+/.github/workflows/ @ninokiru
+/.github/dependabot.yml @ninokiru
+
+# Documentation
+/README.md @ninokiru
+/CONTRIBUTING.md @ninokiru
+/SECURITY.md @ninokiru
+/RELEASE_CHECKLIST.md @ninokiru

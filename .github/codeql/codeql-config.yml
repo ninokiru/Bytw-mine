@@ -1,0 +1,33 @@
+# CodeQL configuration for Horizon Offline
+# See: https://docs.github.com/en/code-security/codeql
+
+name: "Horizon Offline CodeQL Config"
+
+# Disable default queries and use custom ones
+disable-default-queries: false
+
+# Additional query packs
+packs:
+  - rust-security-ext
+
+# Paths to include/exclude
+paths:
+  - src/
+paths-ignore:
+  - target/
+  - .git/
+  - scripts/
+  - assets/
+  - docs/
+
+# Custom queries
+queries:
+  - uses: rust-security-ext
+
+# Severity thresholds for PR checks
+# fail-on-severity: error
+
+# Cache
+cache:
+  enabled: true
+  path: .github/codeql-cache

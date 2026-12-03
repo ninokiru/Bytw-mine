@@ -1,0 +1,52 @@
+# rustfmt configuration for Horizon Offline
+# Run with: cargo fmt --all
+
+# General
+edition = "2024"
+max_width = 100
+tab_spaces = 4
+hard_tabs = false
+newline_style = "Native"
+
+# Imports
+imports_granularity = "Crate"
+group_imports = "StdExternalCrate"
+imports_layout = "Vertical"
+use_small_heuristics = "Max"
+
+# Formatting
+wrap_comments = true
+normalize_comments = true
+format_strings = true
+format_macro_matchers = true
+format_macro_bodies = true
+
+# Control flow
+brace_style = "SameLineWhere"
+control_brace_style = "SameLineWhere"
+fn_call_width = 80
+fn_single_line = false
+struct_lit_single_line = false
+enum_single_line = false
+
+# Matches
+match_block_trailing_comma = true
+match_arm_leading_pipes = "Never"
+
+# Where clauses
+where_single_line = false
+
+# Attributes
+attribute_style = "Vertical"
+wrap_attributes = true
+
+# Comments
+comment_width = 80
+normalize_doc_attributes = true
+
+# Reorder imports
+reorder_imports = true
+reorder_modules = true
+
+# Force explicit types in certain cases
+force_explicit_abi = false

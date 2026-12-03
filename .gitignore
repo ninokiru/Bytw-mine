@@ -1,12 +1,53 @@
+# Build artifacts
 /target/
-/.horizon-updates/
 /horizon-offline.exe
 /horizon-launcher.exe
+
+# Runtime data
+/.horizon-updates/
+/.horizon-updates/
+/Horizon Offline Data/
+/Horizon Rust Data/
+/.horizon-rust-launcher.log
+/horizon-offline.log
+/horizon-rust.json
+/profiles.json
+/current-profile.txt
+/performance.json
+/ux-config.json
+/servers.json
+/resourcepacks.json
+
+# User data
 /.local/
 /Horizon Offline Data/
 /Horizon Rust Data/
-/horizon-rust.json
-/horizon-offline.log
-/horizon-rust-launcher.log
 /.options-backups/
+/saves/
+/backups/
+/resourcepacks/
+/shaderpacks/
+/horizon-mods/
+/logs/
+/screenshots/
+
+# IDE/Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary
 *.tmp
+*.temp
+*.bak
+
+# Release artifacts
+*.zip
+release/

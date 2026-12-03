@@ -1,0 +1,112 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: "-D warnings"
+
+jobs:
+  build-and-test:
+    name: Build & Test (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache cargo registry
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Run clippy
+        run: cargo clippy --all-targets --all-features -- -D warnings
+
+      - name: Build project
+        run: cargo build --release --locked
+
+      - name: Run tests
+        run: cargo test --locked --all-features
+
+      - name: Run specific test modules
+        run: |
+          cargo test --locked updater::tests
+          cargo test --locked profiles::tests
+          cargo test --locked servers::tests
+          cargo test --locked modloader::tests
+          cargo test --locked resourcepack::tests
+          cargo test --locked performance::tests
+          cargo test --locked ux::tests
+
+      - name: Verify binary exists
+        run: |
+          if (Test-Path "target\release\horizon-offline.exe") {
+            Write-Host "Binary found: target\release\horizon-offline.exe"
+            & "target\release\horizon-offline.exe" --version
+          } else {
+            Write-Error "Binary not found!"
+            exit 1
+          }
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: horizon-offline-windows-x64
+          path: target/release/horizon-offline.exe
+          retention-days: 7
+
+  check-docs:
+    name: Check Documentation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check README exists
+        run: |
+          if [ ! -f README.md ]; then
+            echo "README.md not found"
+            exit 1
+          fi
+      - name: Check Cargo.toml metadata
+        run: |
+          if ! grep -q "description" Cargo.toml; then
+            echo "Missing description in Cargo.toml"
+            exit 1
+          fi
+          if ! grep -q "license" Cargo.toml; then
+            echo "Missing license in Cargo.toml"
+            exit 1
+          fi
+
+  check-security:
+    name: Security Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install cargo-audit
+        run: cargo install cargo-audit
+      - name: Run security audit
+        run: cargo audit || true
+      - name: Check for outdated dependencies
+        run: |
+          cargo install cargo-outdated
+          cargo outdated --depth 1 || true

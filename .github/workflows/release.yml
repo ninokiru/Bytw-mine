@@ -1,0 +1,228 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release (e.g., v0.0.1)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    name: Build Release (Windows x64)
+    runs-on: windows-latest
+    timeout-minutes: 45
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      artifact_name: ${{ steps.artifact.outputs.name }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Determine version
+        id: version
+        run: |
+          if ("${{ github.event.inputs.version }}" -ne "") {
+            $version = "${{ github.event.inputs.version }}"
+          } else {
+            $version = "${{ github.ref_name }}"
+          }
+          # Ensure version starts with v
+          if (-not $version.StartsWith("v")) {
+            $version = "v$version"
+          }
+          Write-Host "VERSION=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
+      - name: Update Cargo.toml version
+        run: |
+          $content = Get-Content Cargo.toml -Raw
+          $content = $content -replace 'version = ".*"', "version = `"$($version.TrimStart('v'))`""
+          Set-Content Cargo.toml -Value $content
+          Write-Host "Updated Cargo.toml to version $($version.TrimStart('v'))"
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache cargo registry
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-release-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-release-
+
+      - name: Build release
+        run: cargo build --release --locked
+
+      - name: Run tests
+        run: cargo test --locked --all-features
+
+      - name: Prepare release package
+        id: artifact
+        run: |
+          $version = "${{ steps.version.outputs.version }}"
+          $artifactName = "Horizon-Offline-${version}-windows-x64"
+          
+          # Create release directory
+          New-Item -ItemType Directory -Force -Path "release" | Out-Null
+          
+          # Copy binary
+          Copy-Item "target\release\horizon-offline.exe" "release\horizon-offline.exe"
+          
+          # Copy assets if they exist
+          if (Test-Path "assets") {
+            Copy-Item "assets" -Destination "release\assets" -Recurse
+          }
+          
+          # Copy scripts if they exist
+          if (Test-Path "scripts") {
+            Copy-Item "scripts" -Destination "release\scripts" -Recurse
+          }
+          
+          # Copy license files
+          Copy-Item "LICENSE" "release\LICENSE" -ErrorAction SilentlyContinue
+          Copy-Item "THIRD_PARTY_NOTICES.md" "release\THIRD_PARTY_NOTICES.md" -ErrorAction SilentlyContinue
+          
+          # Create README for release
+          @"
+# Horizon Offline ${version}
+
+Minecraft Java Edition launcher - native Rust client, no Microsoft/Mojang sign-in required.
+
+## Quick Start
+1. Extract this zip to a folder
+2. Place `horizon-launcher.exe` (from Horizon releases) next to `horizon-offline.exe`
+3. Run `horizon-offline.exe`
+4. Set nickname with option 2, then press 1/Enter to play
+
+## Requirements
+- Existing Minecraft Java 26.3 installation
+- JDK 25+ for first resource setup
+- Windows x64
+
+## Menu Options
+1. Play
+2. Nickname
+3. Check Files
+4. Minecraft Folder
+5. Game Folder
+6. Update Client
+7. Import Settings
+8. Check Updates
+9. Profiles
+s. Servers
+0. Exit
+
+## Profiles (9)
+- Multiple nicknames & Minecraft folders
+- World backups (W)
+- Mod loaders (M) - Fabric/Forge/Quilt/NeoForge
+- Resource/Shader packs (P)
+- Performance tuning (F) - JVM args, RAM, GC
+- UX settings (U) - Language, themes, plugins
+
+## Documentation
+See README.md for full documentation.
+
+---
+Built from: https://github.com/ninokiru/Bytw-mine
+"@ | Set-Content "release\README.txt" -Encoding UTF8
+          
+          # Create zip
+          Compress-Archive -Path "release\*" -DestinationPath "${artifactName}.zip" -Force
+          
+          Write-Host "ARTIFACT_NAME=${artifactName}.zip" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          Write-Host "Created: ${artifactName}.zip"
+
+      - name: Upload release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.artifact.outputs.name }}
+          path: ${{ steps.artifact.outputs.name }}
+          retention-days: 30
+
+  create-release:
+    name: Create GitHub Release
+    needs: build-release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.build-release.outputs.artifact_name }}
+          path: release/
+
+      - name: Generate changelog
+        id: changelog
+        run: |
+          # Get previous tag
+          PREV_TAG=$(git tag --sort=-version:refname | head -n 2 | tail -n 1)
+          if [ -z "$PREV_TAG" ]; then
+            PREV_TAG=$(git rev-list --max-parents=0 HEAD)
+          fi
+          
+          # Generate changelog
+          CHANGELOG=$(git log --pretty=format:"- %s (%h)" $PREV_TAG..${{ needs.build-release.outputs.version }} | head -20)
+          
+          echo "changelog<<EOF" >> $GITHUB_OUTPUT
+          echo "$CHANGELOG" >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.build-release.outputs.version }}
+          name: Horizon Offline ${{ needs.build-release.outputs.version }}
+          body: |
+            ## Horizon Offline ${{ needs.build-release.outputs.version }}
+            
+            ### Changes
+            ${{ steps.changelog.outputs.changelog }}
+            
+            ### Download
+            - **Windows x64**: `Horizon-Offline-${{ needs.build-release.outputs.version }}-windows-x64.zip`
+            
+            ### Quick Start
+            1. Download and extract the zip
+            2. Place `horizon-launcher.exe` (from official Horizon releases) next to `horizon-offline.exe`
+            3. Run `horizon-offline.exe`
+            4. Set nickname (option 2), then press 1/Enter to play
+            
+            ### Requirements
+            - Minecraft Java 26.3 installation
+            - JDK 25+ for first resource setup
+            - Windows x64
+            
+            ### Features
+            - Multi-profile support with world backups
+            - Server browser with ping & favorites
+            - Mod loader detection (Fabric/Forge/Quilt/NeoForge)
+            - Resource pack & shader pack manager
+            - Performance tuning (JVM args, auto RAM, GC selection)
+            - Multi-language (English/Tiếng Việt)
+            - Themes (Dark/Light/High Contrast)
+            - Plugin system & log viewer
+            
+            ---
+            Built from: https://github.com/ninokiru/Bytw-mine
+          files: |
+            release/*.zip
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,59 @@
+name: 🔒 Security Vulnerability
+description: Report a security vulnerability (private)
+title: "[Security]: "
+labels: ["security", "private"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **⚠️ For security vulnerabilities, please email directly to security@yourdomain.com instead of using this public form.**
+        
+        This template is for documentation purposes only. Real security reports should be sent privately.
+
+  - type: checkboxes
+    id: disclosure
+    attributes:
+      label: Responsible Disclosure
+      options:
+        - label: I understand this should be reported privately first
+          required: true
+        - label: I will not disclose this publicly until fixed
+          required: true
+
+  - type: input
+    id: severity
+    attributes:
+      label: Estimated Severity
+      placeholder: "Critical / High / Medium / Low"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Vulnerability Description
+      description: Detailed description of the security issue
+    validations:
+      required: true
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact
+      description: What systems/data are affected?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction Steps
+      description: How to reproduce the vulnerability
+    validations:
+      required: true
+
+  - type: textarea
+    id: mitigation
+    attributes:
+      label: Suggested Mitigation
+      description: Any ideas for fixing or mitigating
