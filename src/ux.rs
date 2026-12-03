@@ -269,21 +269,21 @@ impl Translations {
         m.insert("modloader.scan".into(), "Rescan".into());
         m.insert("common.back".into(), "Back".into());
         m.insert("common.cancel".into(), "Cancel".into());
-        m.insert("common.confirm".into(), "Confirm").into());
-        m.insert("common.yes".into(), "Yes").into());
-        m.insert("common.no".into(), "No").into());
-        m.insert("common.loading".into(), "Loading...").into());
-        m.insert("common.error".into(), "Error").into());
-        m.insert("common.success".into(), "Success").into());
-        m.insert("common.warning".into(), "Warning").into());
-        m.insert("common.info".into(), "Info").into());
+        m.insert("common.confirm".into(), "Confirm".into());
+        m.insert("common.yes".into(), "Yes".into());
+        m.insert("common.no".into(), "No".into());
+        m.insert("common.loading".into(), "Loading...".into());
+        m.insert("common.error".into(), "Error".into());
+        m.insert("common.success".into(), "Success".into());
+        m.insert("common.warning".into(), "Warning".into());
+        m.insert("common.info".into(), "Info".into());
         m
     }
     
     fn vietnamese_strings() -> HashMap<String, String> {
         let mut m = HashMap::new();
         m.insert("menu.play".into(), "CHƠI".into());
-        m.insert("menu.nickname".into(), "Nick").into());
+        m.insert("menu.nickname".into(), "Nick".into());
         m.insert("menu.minecraft_folder".into(), "Thư mục Minecraft".into());
         m.insert("menu.check_files".into(), "Kiểm tra file".into());
         m.insert("menu.game_folder".into(), "Thư mục game".into());
@@ -329,14 +329,14 @@ impl Translations {
         m.insert("modloader.scan".into(), "Quét lại".into());
         m.insert("common.back".into(), "Quay lại".into());
         m.insert("common.cancel".into(), "Hủy".into());
-        m.insert("common.confirm".into(), "Xác nhận").into());
-        m.insert("common.yes".into(), "Có").into());
-        m.insert("common.no".into(), "Không").into());
-        m.insert("common.loading".into(), "Đang tải...").into());
-        m.insert("common.error".into(), "Lỗi").into());
-        m.insert("common.success".into(), "Thành công").into());
-        m.insert("common.warning".into(), "Cảnh báo").into());
-        m.insert("common.info".into(), "Thông tin").into());
+        m.insert("common.confirm".into(), "Xác nhận".into());
+        m.insert("common.yes".into(), "Có".into());
+        m.insert("common.no".into(), "Không".into());
+        m.insert("common.loading".into(), "Đang tải...".into());
+        m.insert("common.error".into(), "Lỗi".into());
+        m.insert("common.success".into(), "Thành công".into());
+        m.insert("common.warning".into(), "Cảnh báo".into());
+        m.insert("common.info".into(), "Thông tin".into());
         m
     }
 }
