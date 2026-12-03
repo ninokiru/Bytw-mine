@@ -99,49 +99,40 @@ jobs:
           Copy-Item "THIRD_PARTY_NOTICES.md" "release\THIRD_PARTY_NOTICES.md" -ErrorAction SilentlyContinue
           
           # Create README for release
-          $readme = @"
-# Horizon Offline ${version}
-
-Minecraft Java Edition launcher - native Rust client, no Microsoft/Mojang sign-in required.
-
-## Quick Start
-1. Extract this zip to a folder
-2. Place `horizon-launcher.exe` (from Horizon releases) next to `horizon-offline.exe`
-3. Run `horizon-offline.exe`
-4. Set nickname with option 2, then press 1/Enter to play
-
-## Requirements
-- Existing Minecraft Java 26.3 installation
-- JDK 25+ for first resource setup
-- Windows x64
-
-## Menu Options
-1. Play
-2. Nickname
-3. Check Files
-4. Minecraft Folder
-5. Game Folder
-6. Update Client
-7. Import Settings
-8. Check Updates
-9. Profiles
-s. Servers
-0. Exit
-
-## Profiles (9)
-- Multiple nicknames & Minecraft folders
-- World backups (W)
-- Mod loaders (M) - Fabric/Forge/Quilt/NeoForge
-- Resource/Shader packs (P)
-- Performance tuning (F) - JVM args, RAM, GC
-- UX settings (U) - Language, themes, plugins
-
-## Documentation
-See README.md for full documentation.
-
----
-Built from: https://github.com/ninokiru/Bytw-mine
-"@
+          $readme = "# Horizon Offline ${version}`n`n"
+          $readme += "Minecraft Java Edition launcher - native Rust client, no Microsoft/Mojang sign-in required.`n`n"
+          $readme += "## Quick Start`n"
+          $readme += "1. Extract this zip to a folder`n"
+          $readme += "2. Place `horizon-launcher.exe` (from Horizon releases) next to `horizon-offline.exe` `n"
+          $readme += "3. Run `horizon-offline.exe` `n"
+          $readme += "4. Set nickname with option 2, then press 1/Enter to play`n`n"
+          $readme += "## Requirements`n"
+          $readme += "- Existing Minecraft Java 26.3 installation`n"
+          $readme += "- JDK 25+ for first resource setup`n"
+          $readme += "- Windows x64`n`n"
+          $readme += "## Menu Options`n"
+          $readme += "1. Play`n"
+          $readme += "2. Nickname`n"
+          $readme += "3. Check Files`n"
+          $readme += "4. Minecraft Folder`n"
+          $readme += "5. Game Folder`n"
+          $readme += "6. Update Client`n"
+          $readme += "7. Import Settings`n"
+          $readme += "8. Check Updates`n"
+          $readme += "9. Profiles`n"
+          $readme += "s. Servers`n"
+          $readme += "0. Exit`n`n"
+          $readme += "## Profiles (9)`n"
+          $readme += "- Multiple nicknames & Minecraft folders`n"
+          $readme += "- World backups (W)`n"
+          $readme += "- Mod loaders (M) - Fabric/Forge/Quilt/NeoForge`n"
+          $readme += "- Resource/Shader packs (P)`n"
+          $readme += "- Performance tuning (F) - JVM args, RAM, GC`n"
+          $readme += "- UX settings (U) - Language, themes, plugins`n`n"
+          $readme += "## Documentation`n"
+          $readme += "See README.md for full documentation.`n`n"
+          $readme += "---`n"
+          $readme += "Built from: https://github.com/ninokiru/Bytw-mine`n"
           Set-Content "release\README.txt" -Value $readme -Encoding UTF8
           
           # Create zip
