@@ -12,7 +12,7 @@ serde_json = "1"
 ureq = { version = "2.12", default-features = false, features = ["tls"] }
 ring = "0.17"
 base64 = "0.22"
-zip = { version = "2.4", default-features = false, features = ["deflate", "write"] }
+zip = { version = "2.4", default-features = false, features = ["deflate", "time"] }
 self-replace = "1"
 chrono = { version = "0.4", features = ["serde"] }
 
