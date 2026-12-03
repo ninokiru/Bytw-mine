@@ -8,7 +8,8 @@ disable-default-queries: false
 
 # Additional query packs
 packs:
-  - rust-security-ext
+  - codeql/rust-queries
+  - codeql/rust-all
 
 # Paths to include/exclude
 paths:
@@ -20,9 +21,9 @@ paths-ignore:
   - assets/
   - docs/
 
-# Custom queries
-queries:
-  - uses: rust-security-ext
+# Custom queries (included in rust-queries pack)
+# queries:
+#   - uses: rust-security-ext
 
 # Severity thresholds for PR checks
 # fail-on-severity: error

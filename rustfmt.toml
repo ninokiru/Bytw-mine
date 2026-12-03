@@ -23,7 +23,7 @@ format_macro_bodies = true
 
 # Control flow
 brace_style = "SameLineWhere"
-control_brace_style = "SameLineWhere"
+control_brace_style = "AlwaysSameLine"
 fn_call_width = 80
 fn_single_line = false
 struct_lit_single_line = false
